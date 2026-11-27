@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>便当盒网格 · Tasko 风格场景</title>
+<meta name="description" content="Tasko 便当盒网格场景：四列 32 / 14.5 / 14.5 / 35 的拼格、13.6 与 11.8cqw 两行、1.15cqw 间隙与 1.65cqw 圆角，含静态封面与详情演示两个变体。">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23000000'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23ffffff'/%3E%3C/svg%3E">
+
+<link rel="stylesheet" href="../../shared/scene.css">
+</head>
+<body>
+<a class="skip" href="#scene-main">跳到主要内容</a>
+
+<div class="page-shell">
+  <header class="route-head">
+    <div class="route-title">
+      <span>风格场景 / bento-grid</span>
+      <h1>便当盒网格</h1>
+    </div>
+    <nav class="cover-cta" aria-label="页面导航">
+      <button class="tb-btn" type="button" data-action="theme" aria-pressed="false">深浅色</button>
+      <a href="../../en/style-scenes/bento-grid/" hreflang="en" lang="en">English</a>
+      <a href="../../index.html"><span aria-hidden="true">←</span> 返回封面</a>
+    </nav>
+  </header>
+
+  <p class="route-desc">四列不等宽的拼格：主介绍跨两行、日历跨中间两列，右侧一格放浅灰统计、一格放雪山拼图；下方任务与笔记各自独立成入口。层级靠面积，不靠边框。</p>
+
+  <main id="main">
+    <div class="scene-stage" id="scene-stage">
+      <div id="scene-root"></div>
+    </div>
+
+    <section class="route-panel" aria-labelledby="tokens-title">
+      <h2 id="tokens-title">布局 token</h2>
+      <dl class="token-item"><dt>列宽</dt><dd data-token="cols">32% / 14.5% / 14.5% / 35%</dd></dl>
+      <dl class="token-item"><dt>行高</dt><dd data-token="rows">13.6cqw / 11.8cqw</dd></dl>
+      <dl class="token-item"><dt>六周增高</dt><dd data-token="tall">11.8cqw → 13.6cqw</dd></dl>
+      <dl class="token-item"><dt>间隙</dt><dd data-token="gap">1.15cqw</dd></dl>
+      <dl class="token-item"><dt>圆角</dt><dd data-token="radius">1.65cqw</dd></dl>
+      <div class="variant-links">
+        <a href="../../index.html">静态封面</a>
+        <a href="../../demo.html">详情演示</a>
+        <a href="./index.html">风格场景页（当前）</a>
+      </div>
+    </section>
+
+    <p class="route-desc" style="margin-top:16px">此页的日历、任务与笔记都可操作，但状态只存在内存；刷新或返回封面即复原，不写 localStorage / sessionStorage。</p>
+  </main>
+
+  <footer class="page-foot">
+    <span>Tasko 是演示品牌 · 无真实账号、支付、邮件或云同步</span>
+    <span><a href="../../index.html">封面</a> · <a href="../../demo.html">详情</a> · <a href="../">场景索引</a></span>
+  </footer>
+</div>
+
+<div id="live" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+<div id="alert" class="sr-only" role="alert" aria-atomic="true"></div>
+<noscript><p style="padding:24px">这个场景需要启用 JavaScript 才能渲染。</p></noscript>
+
+<script type="module">
+  import createApp from "../../shared/app.js";
+  import { REFERENCE_BRANDS } from "../../shared/brand.js";
+  const t = REFERENCE_BRANDS.tasko.tokens;
+  const fill = (k, v) => {
+    const el = document.querySelector(`[data-token="${k}"]`);
+    if (el) el.textContent = v;
+  };
+  fill("cols", t.columns.join(" / "));
+  fill("rows", t.rows.join(" / "));
+  fill("tall", `${t.rows[1]} → ${t.rowTall[1]}`);
+  fill("gap", t.gap);
+  fill("radius", t.radius);
+  createApp({ locale: "zh", mode: "live", chrome: "scene", home: "../../index.html" });
+</script>
+</body>
+</html>

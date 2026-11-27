@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>风格场景 · Tasko</title>
+<meta name="description" content="Tasko 风格场景索引：便当盒网格的中英文页面、静态封面与详情演示。">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23000000'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23ffffff'/%3E%3C/svg%3E">
+
+<link rel="stylesheet" href="../shared/scene.css">
+<style>
+  body { padding: 0; }
+  .idx { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 18px; }
+  .idx-card { padding: 22px; border-radius: var(--r-card); background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow-card); display: flex; flex-direction: column; gap: 8px; }
+  .idx-card h2 { margin: 0; font-size: 19px; }
+  .idx-card p { margin: 0; font-size: 13px; color: var(--muted); }
+  .idx-card a { margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+</style>
+</head>
+<body>
+<div class="page-shell">
+  <header class="route-head">
+    <div class="route-title">
+      <span>风格场景</span>
+      <h1>Scene library</h1>
+    </div>
+    <nav class="cover-cta"><a href="../index.html"><span aria-hidden="true">←</span> 返回封面</a></nav>
+  </header>
+
+  <main id="main">
+    <p class="route-desc">每个场景都保留同一品牌的文案、素材、构图与 tokens，并提供静态封面、详情演示与中英文场景页。</p>
+    <div class="idx">
+      <article class="idx-card">
+        <h2>便当盒网格</h2>
+        <p>四列 32 / 14.5 / 14.5 / 35，主格跨两行，日历占中间两列。</p>
+        <a href="./bento-grid/">中文场景页 →</a>
+        <a href="../en/style-scenes/bento-grid/" hreflang="en" lang="en">English scene →</a>
+      </article>
+    </div>
+  </main>
+
+  <footer class="page-foot">
+    <span>Tasko 是演示品牌</span>
+    <span><a href="../demo.html">详情演示</a></span>
+  </footer>
+</div>
+</body>
+</html>

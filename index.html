@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tasko · 便当盒工作台 · 场景封面</title>
+<meta name="description" content="Tasko 品牌首屏的静态封面：四列不等宽拼格，主介绍跨两行、日历跨中间两列，右侧是浅灰统计与石墨雪山。">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23000000'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23ffffff'/%3E%3C/svg%3E">
+
+<link rel="stylesheet" href="./shared/scene.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<div class="page-shell">
+  <header class="cover-head">
+    <div>
+      <span class="cover-kicker"><i aria-hidden="true"></i>场景封面 · 静态构图</span>
+    </div>
+    <div class="cover-cta">
+      <button class="tb-btn" type="button" data-action="theme" aria-pressed="false">深浅色</button>
+      <a href="./style-scenes/bento-grid/">场景规范</a>
+      <a href="./demo.html">打开完整演示 <span aria-hidden="true">→</span></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="cover-card">
+      <div class="scene-stage" id="scene-stage">
+        <div id="scene-root"></div>
+      </div>
+    </div>
+
+    <div class="cover-note">
+      <p><strong>封面不响应操作。</strong>这张图由同一个 renderer 画成静态构图，里面的按钮与输入框都不可点击；完整交互在 <a href="./demo.html">详情演示</a> 里。</p>
+      <p class="cover-spec">4 列 32 / 14.5 / 14.5 / 35 · 行 13.6 / 11.8cqw · 间隙 1.15cqw · 圆角 1.65cqw</p>
+    </div>
+  </main>
+
+  <footer class="page-foot">
+    <span>Tasko 是演示品牌 · 无真实账号、支付、邮件或云同步</span>
+    <span><a href="./demo.html">详情演示</a> · <a href="./style-scenes/bento-grid/">便当盒网格</a> · <a href="./en/style-scenes/bento-grid/">English</a></span>
+  </footer>
+</div>
+
+<div id="live" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+<div id="alert" class="sr-only" role="alert" aria-atomic="true"></div>
+<noscript><p style="padding:24px">这个演示需要启用 JavaScript 才能渲染拼格与工作区。</p></noscript>
+
+<script type="module">
+  import createApp from "./shared/app.js";
+  createApp({ locale: "zh", mode: "static", chrome: "cover", home: "./index.html" });
+</script>
+</body>
+</html>

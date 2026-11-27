@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tasko · 便当盒工作台 · 完整演示</title>
+<meta name="description" content="Tasko 便当盒工作台的可操作演示：切换月份与日期、新增与完成任务、编辑并保存笔记，状态只存在当前页面内存。">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23000000'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23ffffff'/%3E%3C/svg%3E">
+
+<link rel="stylesheet" href="./shared/scene.css">
+</head>
+<body>
+<a class="skip" href="#scene-main">跳到主要内容</a>
+
+<div class="page-shell">
+  <div class="toolbar" role="region" aria-label="演示工具栏">
+    <div class="tb-left">
+      <a class="tb-back" href="./index.html"><span aria-hidden="true">←</span> 返回封面</a>
+      <span class="tb-title"><b>Tasko</b> / 便当盒网格 <span data-mode-label>场景</span></span>
+    </div>
+    <div class="seg" role="group" aria-label="视图切换">
+      <button class="seg-btn is-on" type="button" data-action="view-scene" data-view-btn="scene" aria-pressed="true">场景</button>
+      <button class="seg-btn" type="button" data-action="view-work" data-view-btn="workspace" aria-pressed="false">工作台</button>
+    </div>
+    <div class="tb-right">
+      <button class="tb-btn" type="button" data-action="reload">重载</button>
+      <button class="tb-btn" type="button" data-action="reset">重置</button>
+      <button class="tb-btn" type="button" data-action="theme" aria-pressed="false">深浅色</button>
+      <button class="tb-btn" type="button" data-action="about">状态说明</button>
+    </div>
+  </div>
+
+  <main id="main">
+    <div class="scene-stage" id="scene-stage">
+      <div id="scene-root"></div>
+    </div>
+  </main>
+
+  <footer class="page-foot">
+    <span>操作只存在当前页面内存：刷新、重载、重置与视图切换都会回到初始状态。</span>
+    <span><a href="./style-scenes/bento-grid/">场景规范</a> · <a href="./en/style-scenes/bento-grid/">English</a></span>
+  </footer>
+</div>
+
+<div id="live" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+<div id="alert" class="sr-only" role="alert" aria-atomic="true"></div>
+<noscript><p style="padding:24px">这个演示需要启用 JavaScript 才能渲染拼格与工作区。</p></noscript>
+
+<script type="module">
+  import createApp from "./shared/app.js";
+  createApp({ locale: "zh", mode: "live", chrome: "demo", home: "./index.html" });
+</script>
+</body>
+</html>
