@@ -75,7 +75,7 @@ python3 tools/ui-check.py   # 浏览器：CTA/导航落点、换月与六周增�
 
 ## 截图
 
-`docs/screenshots/`：封面、详情、工作区、场景页（中英）、深色、390px、320px 共 9 张，均由 `tools/ui-check.py` 同款 Playwright 环境输出。
+`docs/screenshots/`：封面、详情、工作区、场景页（中英）、深色、390px、320px 共 9 张，由 `tools/ui-check.py` 同款 Playwright 环境输出。这些截图属于本地验收产物，不随仓库提交（二进制文件走本地打包）。
 
 ## 素材
 
